@@ -1,0 +1,70 @@
+{
+  "agent_name": "To-Do Extraction Agent",
+  "agent_id": "69a019b6d3c306169867186e",
+  "description": "Receives combined email and Slack summaries and extracts actionable tasks, assigns priority levels, identifies deadlines, and structures them into a to-do list",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "TodoExtractionResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "todo_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task": { "type": "string" },
+                "priority": { "type": "string" },
+                "source": { "type": "string" },
+                "source_detail": { "type": "string" },
+                "deadline": { "type": "string" },
+                "context": { "type": "string" }
+              },
+              "required": ["task", "priority", "source", "source_detail", "deadline", "context"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["todo_items"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "todo_items": [
+      {
+        "task": "string",
+        "priority": "string",
+        "source": "string",
+        "source_detail": "string",
+        "deadline": "string",
+        "context": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "todo_items": [
+      {
+        "task": "Submit revised budget proposal",
+        "priority": "High",
+        "source": "Email",
+        "source_detail": "Q1 Planning Meeting",
+        "deadline": "2026-02-28",
+        "context": "CFO requested updated numbers before board meeting"
+      },
+      {
+        "task": "Set up staging environment",
+        "priority": "Medium",
+        "source": "Slack",
+        "source_detail": "#engineering",
+        "deadline": "End of week",
+        "context": "Needed for new CI/CD pipeline testing"
+      }
+    ]
+  }
+}

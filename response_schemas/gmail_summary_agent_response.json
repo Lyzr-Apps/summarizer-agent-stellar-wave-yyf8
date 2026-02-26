@@ -1,0 +1,68 @@
+{
+  "agent_name": "Gmail Summary Agent",
+  "agent_id": "69a019cd92d75158491bbaca",
+  "description": "Fetches recent email threads from Gmail and generates concise summaries highlighting key points, requests, and deadlines per thread",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "GmailSummaryResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "email_summaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "thread_id": { "type": "string" },
+                "subject": { "type": "string" },
+                "participants": { "type": "array", "items": { "type": "string" } },
+                "date": { "type": "string" },
+                "summary": { "type": "string" },
+                "key_points": { "type": "array", "items": { "type": "string" } },
+                "action_items": { "type": "array", "items": { "type": "string" } },
+                "urgency": { "type": "string" }
+              },
+              "required": ["thread_id", "subject", "participants", "date", "summary", "key_points", "action_items", "urgency"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["email_summaries"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "email_summaries": [
+      {
+        "thread_id": "string",
+        "subject": "string",
+        "participants": ["string"],
+        "date": "string",
+        "summary": "string",
+        "key_points": ["string"],
+        "action_items": ["string"],
+        "urgency": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "email_summaries": [
+      {
+        "thread_id": "18abc123def",
+        "subject": "Q1 Planning Meeting",
+        "participants": ["alice@company.com", "bob@company.com"],
+        "date": "2026-02-26",
+        "summary": "Discussion about Q1 planning objectives and resource allocation",
+        "key_points": ["Budget approved for new project", "Timeline set for March delivery"],
+        "action_items": ["Submit revised budget by Friday", "Schedule follow-up meeting"],
+        "urgency": "high"
+      }
+    ]
+  }
+}

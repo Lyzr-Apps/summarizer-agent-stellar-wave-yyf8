@@ -1,0 +1,78 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Request",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "digest_coordinator",
+        "type": "Agent",
+        "label": "Digest Coordinator (Manager)",
+        "nodeCategory": "agent",
+        "agent_id": "69a019f3d43403a91b3328b8",
+        "agent_type": "manager",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "managed_agents": [
+          "69a019cd92d75158491bbaca",
+          "69a019ced3c3061698671874",
+          "69a019b6d3c306169867186e"
+        ]
+      },
+      {
+        "id": "gmail_summary_agent",
+        "type": "Agent",
+        "label": "Gmail Summary Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a019cd92d75158491bbaca",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "tools": ["gmail"]
+      },
+      {
+        "id": "slack_summary_agent",
+        "type": "Agent",
+        "label": "Slack Summary Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a019ced3c3061698671874",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "tools": ["slack"]
+      },
+      {
+        "id": "todo_extraction_agent",
+        "type": "Agent",
+        "label": "To-Do Extraction Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a019b6d3c306169867186e",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.4
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Daily Digest Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "digest_coordinator" },
+      { "source": "digest_coordinator", "target": "gmail_summary_agent" },
+      { "source": "digest_coordinator", "target": "slack_summary_agent" },
+      { "source": "digest_coordinator", "target": "todo_extraction_agent" },
+      { "source": "gmail_summary_agent", "target": "output_node" },
+      { "source": "slack_summary_agent", "target": "output_node" },
+      { "source": "todo_extraction_agent", "target": "output_node" }
+    ]
+  }
+}

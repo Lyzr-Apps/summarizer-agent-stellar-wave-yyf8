@@ -1,0 +1,143 @@
+{
+  "agent_name": "Digest Coordinator",
+  "agent_id": "69a019f3d43403a91b3328b8",
+  "description": "Orchestrates sub-agents, routes fetched data between them, and aggregates email summaries, Slack summaries, and the extracted to-do list into a single unified digest for the user",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "DigestResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "digest_summary": { "type": "string" },
+          "email_summaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "thread_id": { "type": "string" },
+                "subject": { "type": "string" },
+                "participants": { "type": "array", "items": { "type": "string" } },
+                "date": { "type": "string" },
+                "summary": { "type": "string" },
+                "key_points": { "type": "array", "items": { "type": "string" } },
+                "action_items": { "type": "array", "items": { "type": "string" } },
+                "urgency": { "type": "string" }
+              },
+              "required": ["thread_id", "subject", "participants", "date", "summary", "key_points", "action_items", "urgency"],
+              "additionalProperties": false
+            }
+          },
+          "channel_summaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "channel_name": { "type": "string" },
+                "message_count": { "type": "number" },
+                "summary": { "type": "string" },
+                "key_discussions": { "type": "array", "items": { "type": "string" } },
+                "decisions_made": { "type": "array", "items": { "type": "string" } },
+                "action_items": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["channel_name", "message_count", "summary", "key_discussions", "decisions_made", "action_items"],
+              "additionalProperties": false
+            }
+          },
+          "todo_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task": { "type": "string" },
+                "priority": { "type": "string" },
+                "source": { "type": "string" },
+                "source_detail": { "type": "string" },
+                "deadline": { "type": "string" },
+                "context": { "type": "string" }
+              },
+              "required": ["task", "priority", "source", "source_detail", "deadline", "context"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["digest_summary", "email_summaries", "channel_summaries", "todo_items"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "digest_summary": "string",
+    "email_summaries": [
+      {
+        "thread_id": "string",
+        "subject": "string",
+        "participants": ["string"],
+        "date": "string",
+        "summary": "string",
+        "key_points": ["string"],
+        "action_items": ["string"],
+        "urgency": "string"
+      }
+    ],
+    "channel_summaries": [
+      {
+        "channel_name": "string",
+        "message_count": "number",
+        "summary": "string",
+        "key_discussions": ["string"],
+        "decisions_made": ["string"],
+        "action_items": ["string"]
+      }
+    ],
+    "todo_items": [
+      {
+        "task": "string",
+        "priority": "string",
+        "source": "string",
+        "source_detail": "string",
+        "deadline": "string",
+        "context": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "digest_summary": "Today's digest includes 5 email threads and 3 Slack channels with 8 action items identified.",
+    "email_summaries": [
+      {
+        "thread_id": "18abc123def",
+        "subject": "Q1 Planning Meeting",
+        "participants": ["alice@company.com", "bob@company.com"],
+        "date": "2026-02-26",
+        "summary": "Discussion about Q1 planning objectives and resource allocation",
+        "key_points": ["Budget approved for new project", "Timeline set for March delivery"],
+        "action_items": ["Submit revised budget by Friday"],
+        "urgency": "high"
+      }
+    ],
+    "channel_summaries": [
+      {
+        "channel_name": "#engineering",
+        "message_count": 47,
+        "summary": "Discussion about deployment pipeline improvements",
+        "key_discussions": ["CI/CD pipeline optimization"],
+        "decisions_made": ["Adopt automated testing for all PRs"],
+        "action_items": ["Set up staging environment by EOW"]
+      }
+    ],
+    "todo_items": [
+      {
+        "task": "Submit revised budget proposal",
+        "priority": "High",
+        "source": "Email",
+        "source_detail": "Q1 Planning Meeting",
+        "deadline": "2026-02-28",
+        "context": "CFO requested updated numbers before board meeting"
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "agent_name": "Slack Summary Agent",
+  "agent_id": "69a019ced3c3061698671874",
+  "description": "Fetches recent conversation history from specified Slack channels and generates concise summaries highlighting discussions, decisions, and action items",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "SlackSummaryResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "channel_summaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "channel_name": { "type": "string" },
+                "message_count": { "type": "number" },
+                "summary": { "type": "string" },
+                "key_discussions": { "type": "array", "items": { "type": "string" } },
+                "decisions_made": { "type": "array", "items": { "type": "string" } },
+                "action_items": { "type": "array", "items": { "type": "string" } }
+              },
+              "required": ["channel_name", "message_count", "summary", "key_discussions", "decisions_made", "action_items"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["channel_summaries"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "channel_summaries": [
+      {
+        "channel_name": "string",
+        "message_count": "number",
+        "summary": "string",
+        "key_discussions": ["string"],
+        "decisions_made": ["string"],
+        "action_items": ["string"]
+      }
+    ]
+  },
+  "example_response": {
+    "channel_summaries": [
+      {
+        "channel_name": "#engineering",
+        "message_count": 47,
+        "summary": "Discussion about deployment pipeline improvements and code review process",
+        "key_discussions": ["CI/CD pipeline optimization", "New code review checklist"],
+        "decisions_made": ["Adopt automated testing for all PRs"],
+        "action_items": ["Set up staging environment by EOW", "Draft code review guidelines"]
+      }
+    ]
+  }
+}
